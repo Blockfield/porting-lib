@@ -32,6 +32,14 @@ Unmodified JARs live in Releases; no mod binaries are committed. This mirror doe
 (в CI есть всегда, локально -- `export GITHUB_TOKEN=$(gh auth token)`).
 Уже лежащий `files/mods/<upstream>.jar` используется без сети.
 
+## Loot module provenance and license
+
+The [`import-2.53.0` release](https://github.com/Blockfield/porting-lib/releases/tag/import-2.53.0) mirrors the unmodified `porting_lib_loot-3.1.0-beta.90+1.21.1.jar`. Its SHA-512 matches the [upstream Maven artifact](https://mvn.devos.one/snapshots/io/github/fabricators_of_create/Porting-Lib/loot/3.1.0-beta.90%2B1.21.1/loot-3.1.0-beta.90%2B1.21.1.jar) published by [Fabricators of Create snapshot build 90](https://github.com/Fabricators-of-Create/Porting-Lib/actions/runs/32096515969) from commit [`74fe931`](https://github.com/Fabricators-of-Create/Porting-Lib/commit/74fe93105b83775d7e2352998ec72e1b8307b2e3).
+
+The [`bf1` release](https://github.com/Blockfield/porting-lib/releases/tag/bf1) contains the modified `porting_lib_loot-3.1.0-beta.90+1.21.1-bf1.jar`. Its [build recipe](https://github.com/Blockfield/porting-lib/blob/bf1/scripts/patch.py) validates the input by SHA-512 and [patches](https://github.com/Blockfield/porting-lib/blob/bf1/scripts/PatchPortingLib.java) only `PortingLibLoot.class` to detach the empty `porting_lib:global_loot_modifier_serializers` registry from the root registry. The recipe verifies that the contents of the remaining JAR entries are unchanged.
+
+Both JARs are covered by Porting Lib's [GNU LGPL version 2.1 or later (LGPL-2.1-or-later)](COPYING.LESSER). The repository's [Blockfield notice](LICENSE) covers its original material.
+
 ## Developer checks
 
 Install Python 3.12+, Node.js 22 and Just 1.57.0 on Linux or Windows. Quality tools stay in the project cache.
